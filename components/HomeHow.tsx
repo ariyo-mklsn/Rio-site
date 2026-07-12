@@ -6,13 +6,32 @@ const HomeHow = () => {
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
             <p className="text-sm uppercase tracking-[0.3em] text-slate-400">HOW RIO WORKS</p>
-            <h2 className="mt-6 text-5xl font-bold tracking-tight text-slate-950">
+            <h2 className="mt-6 text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
               From <span className="text-blue-600">Sign-Up</span> to <span className="text-blue-600">Progress</span> in Minutes
             </h2>
           </div>
 
           <div className="mt-16">
-            <div className="grid grid-cols-[120px_1fr] gap-8">
+            {/* Mobile: simple numbered cards */}
+            <div className="flex flex-col gap-6 md:hidden">
+              {[
+                { n: 1, title: "Create Your Account", body: "Sign up with email or Google. Verify your account securely and access your personalized dashboard instantly." },
+                { n: 2, title: "Set Your First Goal", body: "Define your goal, choose a habit, set frequency, and confirm. Structured onboarding gets you started quickly." },
+                { n: 3, title: "Track Daily Commitment", body: "Check in once per habit per day. Monitor weekly consistency and watch your streaks build automatically." },
+                { n: 4, title: "Improve With AI Guidance", body: "Get one personalized insight each morning based on real data. Clear, actionable, and built to strengthen consistency." },
+              ].map(({ n, title, body }) => (
+                <div key={n} className="flex items-start gap-4 rounded-lg bg-cyan-100 p-5">
+                  <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold text-lg">{n}</div>
+                  <div>
+                    <h4 className="mb-1 text-base font-semibold text-slate-900">{title}</h4>
+                    <p className="text-sm text-slate-600">{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop: timeline layout */}
+            <div className="hidden md:grid grid-cols-[120px_1fr] gap-8">
               {/* Timeline column */}
               <div className="relative flex flex-col items-center">
                 {/* Vertical line */}
@@ -61,7 +80,7 @@ const HomeHow = () => {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <button className="rounded-full bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700">
+            <button className="cursor-pointer rounded-full bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700 active:scale-95 transition">
               Get Started For Free
             </button>
           </div>
